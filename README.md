@@ -43,7 +43,7 @@ Downloading copyrighted material is illegal. However, downloading content that i
 
 ## Running the services
 
-1. Copy `.env.example` to `.env`. Change `JELLYFIN_PUBLISHED_URL` if you are using a different IP address.
+1. Copy `.env.example` to `.env`. Change `SERVER_IP` if you are using a different IP address.
 2. Create a new docker network using the following command:
    ```bash
    docker network create proxy_network

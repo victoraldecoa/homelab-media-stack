@@ -134,6 +134,13 @@ services:
     environment:
       - PUID=${PUID-1000} # optional, your user id
       - PGID=${PGID-1000} # optional, your group id
+      - HOMEPAGE_ALLOWED_HOSTS=${HOMEPAGE_ALLOWED_HOSTS}
+      - HOMEPAGE_VAR_JELLYFIN_PUBLISHED_URL=${JELLYFIN_PUBLISHED_URL}
+      - HOMEPAGE_VAR_SERVER_IP=${SERVER_IP}
+      - HOMEPAGE_VAR_TZ=${TZ}
+      - HOMEPAGE_VAR_LOCATION_LABEL=${LOCATION_LABEL}
+      - HOMEPAGE_VAR_LOCATION_LAT=${LOCATION_LAT}
+      - HOMEPAGE_VAR_LOCATION_LON=${LOCATION_LON}
     ports:
       - 3000:3000
     volumes:

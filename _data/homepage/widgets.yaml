@@ -22,10 +22,10 @@
       hour12: true
 
 - openmeteo:
-    label: Cebu City
-    latitude: 10.3167
-    longitude: 123.8907
-    timezone: Asia/Manila
+    label: {{HOMEPAGE_VAR_LOCATION_LABEL}}
+    latitude: {{HOMEPAGE_VAR_LOCATION_LAT}}
+    longitude: {{HOMEPAGE_VAR_LOCATION_LON}}
+    timezone: {{HOMEPAGE_VAR_TZ}}
     units: metric
     cache: 5
     format:
