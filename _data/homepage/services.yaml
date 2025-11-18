@@ -38,6 +38,8 @@
         url: http://sonarr:8989
         key: apikeyapikeyapikeyapikeyapikey
         enableQueue: true
+  - Bazarr:
+      href: http://{{HOMEPAGE_VAR_SERVER_IP}}:6767
   - Prowlarr:
       icon: prowlarr.png
       href: http://{{HOMEPAGE_VAR_SERVER_IP}}:9696

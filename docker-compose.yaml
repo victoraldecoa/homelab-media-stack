@@ -36,6 +36,22 @@ services:
     networks:
       - default
 
+  bazarr:
+    image: lscr.io/linuxserver/bazarr:latest
+    container_name: bazarr
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=${TZ}
+    volumes:
+      - bazarr_config:/config
+      - ${MOVIES_SOURCE_PATH}:/movies
+      - ${TV_SHOWS_SOURCE_PATH}:/tv
+    ports:
+      - 6767:6767
+    restart: unless-stopped
+
+
   radarr:
     image: lscr.io/linuxserver/radarr:latest
     container_name: radarr
@@ -154,6 +170,7 @@ volumes:
   jellyfin_config:
   jellyseerr_config:
   radarr_config:
+  bazarr_config:
   sonarr_config:
   prowlarr_config:
   sabnzbd_config:
