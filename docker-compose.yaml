@@ -1,19 +1,4 @@
 services:
-  tailscale:
-    image:  tailscale/tailscale:latest
-    hostname: homelab
-    environment:
-      - TS_AUTHKEY=${TS_AUTHKEY}
-      - TS_EXTRA_ARGS=--advertise-tags=tag:container
-      - TS_STATE_DIR=/var/lib/tailscale
-      - TS_USERSPACE=false
-    volumes:
-      - ${PWD}/tailscale-nginx/state:/var/lib/tailscale
-    devices:
-      - /dev/net/tun:/dev/net/tun
-    cap_add:
-      - net_admin
-    restart: unless-stopped
   jellyfin:
     image: lscr.io/linuxserver/jellyfin:latest
     container_name: jellyfin
@@ -32,21 +17,6 @@ services:
       - 8920:8920 # Optional - Https webUI (you need to set up your own certificate).
       - 7359:7359/udp # Optional - Allows clients to discover Jellyfin on the local network.
       - 1900:1900/udp # Optional - Service discovery used by DNLA and clients.
-    restart: unless-stopped
-    networks:
-      - default
-
-  jellyseerr:
-    image: fallenbagel/jellyseerr:latest
-    container_name: jellyseerr
-    hostname: jellyseerr
-    environment:
-      - LOG_LEVEL=debug
-      - TZ=${TZ}
-    ports:
-      - 5055:5055
-    volumes:
-      - jellyseerr_config:/app/config
     restart: unless-stopped
     networks:
       - default
